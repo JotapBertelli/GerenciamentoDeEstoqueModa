@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block conteudo %}
+    <h2>{{ titulo }}</h2>
+    <p>Uma visão geral do desempenho das suas vendas.</p>
+
+    <div class="charts-container">
+        <div class="chart-card">
+            <h3>Receita nos Últimos 30 Dias</h3>
+            <canvas id="graficoVendasDia"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>Receita por Categoria</h3>
+            <canvas id="graficoVendasCategoria"></canvas>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Gráfico de Vendas por Dia (Linha) ---
+    fetch('/api/vendas_por_dia')
+        .then(response => response.json())
+        .then(dados => {
+            const ctx = document.getElementById('graficoVendasDia').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dados.labels,
+                    datasets: [{
+                        label: 'Receita Diária (R$)',
+                        data: dados.data,
+                        borderColor: 'rgba(135, 127, 114, 1)',
+                        backgroundColor: 'rgba(135, 127, 114, 0.2)',
+                        fill: true,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+
+    // --- Gráfico de Vendas por Categoria (Barras) ---
+    fetch('/api/vendas_por_categoria')
+        .then(response => response.json())
+        .then(dados => {
+            const ctx = document.getElementById('graficoVendasCategoria').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dados.labels,
+                    datasets: [{
+                        label: 'Receita por Categoria (R$)',
+                        data: dados.data,
+                        backgroundColor: [
+                            'rgba(217, 196, 165, 0.8)',
+                            'rgba(135, 127, 114, 0.8)',
+                            'rgba(110, 102, 91, 0.8)',
+                            'rgba(237, 223, 200, 0.8)',
+                            'rgba(171, 156, 137, 0.8)',
+                        ],
+                        borderColor: 'rgba(255, 255, 255, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    indexAxis: 'y', // Deixa as barras na horizontal, bom para nomes longos
+                    scales: {
+                        x: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+});
+</script>
+{% endblock %}

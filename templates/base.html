@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titulo }} - Moda & Estilo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <header class="main-header">
+        <a href="{{ url_for('home_page') }}">
+            <img src="{{ url_for('static', filename='img/logoModaEstilo.png') }}" alt="Logo Moda Estilo" class="logo">
+        </a>
+        <nav>
+             <a href="{{ url_for('lista_produtos') }}">Produtos</a>
+             <a href="{{ url_for('listar_vendas') }}">Vendas</a>
+            <a href="{{ url_for('analise_vendas') }}">Análise de Vendas</a>
+             <!-- NOVO ALERTA DE STOCK -->
+             <a href="{{ url_for('lista_produtos_estoque_baixo') }}" class="notification">
+                <span>Alertas</span>
+                {% if low_stock_count > 0 %}
+                    <span class="badge">{{ low_stock_count }}</span>
+                {% endif %}
+             </a>
+             <a href="{{ url_for('login_page') }}">Sair</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 - Moda & Estilo. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

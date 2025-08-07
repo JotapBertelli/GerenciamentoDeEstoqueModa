@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block titulo %}Dashboard{% endblock %}
+
+{% block conteudo %}
+    <h2>Painel de Controle</h2>
+    <p>Bem-vindo ao seu painel de gestão. Aqui está um resumo do seu negócio:</p>
+
+    <div class="dashboard-cards">
+        <div class="card">
+            <h3>Total de Produtos</h3>
+            <p class="card-number">{{ total_produtos }}</p>
+            <a href="{{ url_for('lista_produtos') }}" class="card-link">Ver produtos</a>
+        </div>
+
+        <div class="card">
+            <h3>Itens em Stock</h3>
+            <p class="card-number">{{ itens_em_estoque }}</p>
+            <a href="{{ url_for('lista_produtos') }}" class="card-link">Gerir stock</a>
+        </div>
+
+        <div class="card">
+            <h3>Total de Vendas</h3>
+            <p class="card-number">{{ total_vendas }}</p>
+            <a href="{{ url_for('listar_vendas') }}" class="card-link">Ver histórico</a>
+        </div>
+
+        <div class="card">
+            <h3>Valor do Stock</h3>
+            <p class="card-number">R$ {{ "%.2f"|format(valor_total_estoque|float) }}</p>
+             <!-- CORREÇÃO APLICADA AQUI -->
+             <a href="{{ url_for('analise_vendas') }}" class="card-link">Ver análise de vendas</a>
+        </div>
+
+        <!-- CARD PARA O GRÁFICO -->
+        <div class="card chart-container">
+            <h3>Produtos por Categoria</h3>
+            <canvas id="graficoCategorias"></canvas>
+        </div>
+
+        <!-- WIDGET DE PREVISÃO DO TEMPO -->
+        <div class="card weather-widget">
+            <h3>Previsão do Tempo - Penápolis, SP</h3>
+            <div id="weather-content">
+                <p>A carregar previsão...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção de Ações Rápidas -->
+    <div class="quick-actions">
+        <h3>Ações Rápidas</h3>
+        <a href="{{ url_for('cadastrar_produto') }}" class="btn">Cadastrar Produto</a>
+        <a href="{{ url_for('registrar_venda') }}" class="btn">Registar Venda</a>
+        <!-- CORREÇÃO APLICADA AQUI -->
+        <a href="{{ url_for('analise_vendas') }}" class="btn">Ver Análise de Vendas</a>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Função para traduzir as condições do tempo e escolher um ícone
+function getWeatherInfo(condition) {
+    const conditions = {
+        "ec": { text: "Encoberto com Chuvas Isoladas", icon: "�️" }, "ci": { text: "Chuvas Isoladas", icon: "🌦️" },
+        "c": { text: "Chuva", icon: "🌧️" }, "in": { text: "Instável", icon: "🌩️" },
+        "pp": { text: "Poss. de Pancadas de Chuva", icon: "⛈️" }, "cm": { text: "Chuva pela Manhã", icon: "🌧️" },
+        "cn": { text: "Chuva à Noite", icon: "🌧️" }, "pt": { text: "Pancadas de Chuva à Tarde", icon: "⛈️" },
+        "pm": { text: "Pancadas de Chuva pela Manhã", icon: "⛈️" }, "np": { text: "Nublado e Pancadas de Chuva", icon: "⛈️" },
+        "pc": { text: "Pancadas de Chuva", icon: "⛈️" }, "pn": { text: "Parcialmente Nublado", icon: "🌥️" },
+        "cv": { text: "Chuvisco", icon: "💧" }, "ch": { text: "Chuvoso", icon: "🌧️" },
+        "t": { text: "Tempestade", icon: "🌩️" }, "ps": { text: "Predomínio de Sol", icon: "☀️" },
+        "e": { text: "Encoberto", icon: "☁️" }, "n": { text: "Nublado", icon: "☁️" },
+        "cl": { text: "Céu Claro", icon: "☀️" }, "nv": { text: "Nevoeiro", icon: "🌫️" },
+        "g": { text: "Geada", icon: "❄️" }, "ne": { text: "Neve", icon: "❄️" },
+        "nd": { text: "Não Definido", icon: "🤷" }, "pnt": { text: "Pancadas de Chuva à Noite", icon: "⛈️" },
+        "psc": { text: "Poss. de Chuva", icon: "🌦️" }, "pcm": { text: "Poss. de Chuva pela Manhã", icon: "🌦️" },
+        "pct": { text: "Poss. de Chuva à Tarde", icon: "🌦️" }, "pcn": { text: "Poss. de Chuva à Noite", icon: "🌦️" },
+        "npt": { text: "Nublado com Pancadas à Tarde", icon: "⛈️" }, "npn": { text: "Nublado com Pancadas à Noite", icon: "⛈️" },
+        "ncn": { text: "Nublado com Poss. de Chuva à Noite", icon: "🌦️" }, "nct": { text: "Nublado com Poss. de Chuva à Tarde", icon: "🌦️" },
+        "ncm": { text: "Nublado com Poss. de Chuva pela Manhã", icon: "🌦️" }, "npm": { text: "Nublado com Pancadas pela Manhã", icon: "⛈️" },
+        "npp": { text: "Nublado com Poss. de Chuva", icon: "🌦️" }, "vn": { text: "Variação de Nebulosidade", icon: "🌥️" },
+        "ct": { text: "Chuva à Tarde", icon: "🌧️" }, "ppn": { text: "Poss. de Pancadas de Chuva à Noite", icon: "⛈️" },
+        "ppt": { text: "Poss. de Pancadas de Chuva à Tarde", icon: "⛈️" }, "ppm": { text: "Poss. de Pancadas de Chuva pela Manhã", icon: "⛈️" }
+    };
+    return conditions[condition] || { text: "Condição desconhecida", icon: "🤷" };
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Código do Gráfico ---
+    fetch('/api/dados_grafico_categorias')
+        .then(response => response.json())
+        .then(dados => {
+            if (dados && dados.labels && dados.labels.length > 0) {
+                const ctx = document.getElementById('graficoCategorias').getContext('2d');
+                new Chart(ctx, {
+                    type: 'pie', data: { labels: dados.labels, datasets: [{
+                        label: 'Nº de Produtos', data: dados.data, backgroundColor: [
+                            'rgba(217, 196, 165, 0.8)', 'rgba(135, 127, 114, 0.8)',
+                            'rgba(110, 102, 91, 0.8)', 'rgba(237, 223, 200, 0.8)',
+                            'rgba(171, 156, 137, 0.8)',
+                        ], borderColor: 'rgba(255, 255, 255, 1)', borderWidth: 2
+                    }]},
+                    options: { responsive: true, plugins: { legend: { position: 'top' } } }
+                });
+            }
+        }).catch(error => console.error('Erro ao buscar dados para o gráfico:', error));
+
+    // --- Código para o Clima ---
+    fetch('/api/clima')
+        .then(response => response.json())
+        .then(climaData => {
+            const weatherContent = document.getElementById('weather-content');
+            if (climaData && !climaData.erro && climaData.length > 0) {
+                weatherContent.innerHTML = '';
+                climaData.slice(0, 3).forEach(day => {
+                    const dayInfo = getWeatherInfo(day.condicao);
+                    const date = new Date(day.data).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'numeric' });
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'weather-day';
+                    dayElement.innerHTML = `
+                        <div class="weather-icon">${dayInfo.icon}</div>
+                        <div class="weather-details"><span class="weather-date">${date}</span><span class="weather-condition">${dayInfo.text}</span></div>
+                        <div class="weather-temp"><span class="temp-max">Max: ${day.max}°C</span><span class="temp-min">Min: ${day.min}°C</span></div>
+                    `;
+                    weatherContent.appendChild(dayElement);
+                });
+            } else {
+                weatherContent.innerHTML = '<p>Não foi possível obter a previsão.</p>';
+            }
+        }).catch(error => {
+            console.error('Erro ao buscar dados do clima:', error);
+            document.getElementById('weather-content').innerHTML = '<p>Erro ao carregar previsão.</p>';
+        });
+});
+</script>
+{% endblock %}
+�

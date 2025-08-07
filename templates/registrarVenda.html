@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block conteudo %}
+    <div class="form-box">
+        <h2>Registar Nova Venda</h2>
+        
+        <!-- O formulário agora aponta para a rota correta e usa o método POST -->
+        <form action="{{ url_for('registrar_venda') }}" method="post">
+            <div class="input-group">
+                <label for="produto_id">Selecione o Produto*</label>
+                <!-- O 'select' permite escolher um produto da lista vinda do banco de dados -->
+                <select name="produto_id" id="produto_id" required>
+                    <option value="">-- Escolha um produto --</option>
+                    {% for produto in produtos %}
+                        <option value="{{ produto.ID }}">
+                            {{ produto.Produto }} (Stock: {{ produto.Estoque }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="quantidade">Quantidade Vendida*</label>
+                <input type="number" id="quantidade" name="quantidade" min="1" required>
+            </div>
+
+            <button type="submit" class="btn">Registar Venda</button>
+        </form>
+    </div>
+{% endblock %}

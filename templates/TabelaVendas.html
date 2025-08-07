@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block titulo %}Histórico de Vendas{% endblock %}
+
+{% block conteudo %}
+    <h2>Histórico de Vendas</h2>
+    <a href="{{ url_for('registrar_venda') }}" class="btn">Registrar Nova Venda</a>
+
+    <table class="product-table">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Preço Unit.</th>
+                <th>Total da Venda</th>
+                <th>Data da Venda</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for venda in vendas %}
+            <tr>
+                <td>{{ venda.Produto }}</td>
+                <td>{{ venda.QuantidadeVendida }}</td>
+                <td>R$ {{ "%.2f"|format(venda.PrecoUnitario) }}</td>
+                <td>R$ {{ "%.2f"|format(venda.TotalVenda) }}</td>
+                <td>{{ venda.DataVenda.strftime('%d/%m/%Y %H:%M') if venda.DataVenda else '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

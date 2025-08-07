@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Imprimir Etiquetas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/etiquetas_style.css') }}">
+</head>
+<body>
+    <div class="page-actions">
+        <button onclick="window.print()" class="btn">Imprimir</button>
+        <a href="{{ url_for('lista_produtos') }}" class="btn btn-secondary">Voltar</a>
+    </div>
+
+    <div class="labels-grid">
+        {% for produto in produtos %}
+        <div class="label">
+            <p class="product-name">{{ produto.nome }}</p>
+            <p class="product-price">R$ {{ "%.2f"|format(produto.preco) }}</p>
+            <div class="barcode-container">
+                {{ produto.barcode_svg|safe }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

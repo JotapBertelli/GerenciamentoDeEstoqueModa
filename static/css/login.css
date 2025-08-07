@@ -1,0 +1,139 @@
+/* Estilo para a nova página de login */
+
+/* Variáveis de Cor para consistência */
+:root {
+    --cor-principal: #877F72;
+    --cor-fundo-form: #FFFFFF;
+    --cor-texto: #333;
+    --cor-texto-suave: #666;
+    --cor-borda: #ddd;
+    --cor-erro: #D9534F;
+    --font-principal: 'Poppins', sans-serif;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: var(--font-principal);
+    background-color: #f4f4f4;
+}
+
+.login-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* Painel da Esquerda (Imagem) */
+.login-image-panel {
+    flex: 1;
+    background-image: url('../img/backgroundCP.jpeg'); /* Usando uma imagem que você já tem */
+    background-size: cover;
+    background-position: center;
+}
+
+/* Painel da Direita (Formulário) */
+.login-form-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--cor-fundo-form);
+    padding: 40px;
+}
+
+.form-content {
+    width: 100%;
+    max-width: 400px;
+}
+
+.logo {
+    display: block;
+    width: 200px;
+    margin: 0 auto 20px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--cor-texto);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--cor-texto-suave);
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box; /* Garante que o padding não afete a largura total */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--cor-principal);
+    box-shadow: 0 0 0 3px rgba(135, 127, 114, 0.2);
+}
+
+.btn-login {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--cor-principal);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-login:hover {
+    background-color: #6e665b;
+    transform: translateY(-2px);
+}
+
+/* Estilo para a mensagem de erro (flash message) */
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.alert-error {
+    background-color: #f2dede;
+    color: var(--cor-erro);
+    border: 1px solid var(--cor-erro);
+}
+
+/* Responsividade para telas menores (celulares) */
+@media (max-width: 768px) {
+    .login-image-panel {
+        display: none; /* Esconde o painel da imagem em telas pequenas */
+    }
+
+    .login-form-panel {
+        flex: 2; /* Faz o painel do formulário ocupar toda a tela */
+    }
+}

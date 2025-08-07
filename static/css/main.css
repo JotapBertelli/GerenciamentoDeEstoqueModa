@@ -1,0 +1,389 @@
+/* Importação de fontes para um visual mais elegante (Opcional) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* Variáveis de Cor para fácil manutenção */
+:root {
+    --cor-principal: #877F72;
+    --cor-fundo: #EDDFC8;
+    --cor-texto: #333;
+    --cor-branca: #FFFFFF;
+    --cor-destaque: #d9c4a5;
+}
+
+/* Reset Básico e Estilo Geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Arial', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    flex-grow: 1; /* Faz o conteúdo principal ocupar o espaço disponível */
+}
+
+/* Header e Footer */
+.main-header, .main-footer {
+    background-color: var(--cor-branca);
+    padding: 1rem 5%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-header .logo {
+    width: 150px;
+}
+
+.main-header nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: var(--cor-principal);
+    font-weight: 600;
+}
+
+.main-footer {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Estilo para Formulários */
+.form-box {
+    background-color: var(--cor-branca);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.form-box label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* Estilo para Botões */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--cor-principal);
+    color: var(--cor-branca);
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #6e665b;
+}
+
+/* Estilo para Tabelas */
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.product-table th, .product-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.product-table th {
+    background-color: var(--cor-principal);
+    color: var(--cor-branca);
+}
+
+.product-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.product-table tr:hover {
+    background-color: var(--cor-destaque);
+}
+
+.product-table .actions a, .product-table .actions button {
+    margin-right: 10px;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Estilos do Dashboard */
+.dashboard-cards {
+    display: grid;
+    /* Cria 4 colunas em telas grandes, 2 em médias e 1 em pequenas */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px; /* Espaçamento entre os cartões */
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background-color: var(--cor-branca);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    text-align: center;
+    border-left: 5px solid var(--cor-principal);
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.card .card-number {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+    margin-bottom: 15px;
+}
+
+.card .card-link {
+    text-decoration: none;
+    color: var(--cor-principal);
+    font-weight: bold;
+}
+
+/* Seção de Ações Rápidas */
+.quick-actions {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.quick-actions h3 {
+    margin-bottom: 15px;
+}
+
+.quick-actions .btn {
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+/* Estilos para o Container do Gráfico */
+.chart-container {
+    /* Faz o card do gráfico ocupar duas colunas no grid em telas maiores */
+    grid-column: span 2;
+    padding: 20px;
+}
+
+/* Em telas menores, faz o card do gráfico ocupar a largura total */
+@media (max-width: 768px) {
+    .chart-container {
+        grid-column: span 1;
+    }
+}
+
+/* Estilos para Mensagens Flash (adicionar ao final de main.css) */
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.alert-error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.alert-warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+}
+/* Adicionar ao final do seu static/css/main.css */
+
+/* --- Estilos para a Barra de Busca e Cabeçalho da Tabela --- */
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+}
+
+.search-form input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    min-width: 250px;
+}
+
+.btn-search, .btn-icon {
+    background-color: var(--cor-principal);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-icon {
+    background: none;
+    padding: 0;
+}
+
+/* --- Estilos para Alerta de Stock na Tabela --- */
+.stock-low {
+    color: #D9534F; /* Vermelho */
+    font-weight: bold;
+}
+
+/* --- Estilos para o Ícone de Notificação no Header --- */
+.notification {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.notification .badge {
+    position: absolute;
+    top: -8px;
+    right: -15px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    background-color: #D9534F; /* Vermelho */
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+/* Adicionar ao final do seu static/css/main.css */
+
+/* --- Estilos para o Widget de Clima --- */
+.weather-widget {
+    grid-column: span 2; /* Faz o widget ocupar 2 colunas no grid */
+}
+
+#weather-content {
+    margin-top: 15px;
+}
+
+.weather-day {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.weather-day:last-child {
+    border-bottom: none;
+}
+
+.weather-icon {
+    font-size: 2.5rem;
+    margin-right: 15px;
+}
+
+.weather-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.weather-date {
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.weather-condition {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.weather-temp {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.temp-max {
+    font-weight: bold;
+}
+
+.temp-min {
+    font-size: 0.9rem;
+    color: #666;
+}
+/* Estilos para a Página de Análise de Vendas */
+.charts-container {
+    display: grid;
+    grid-template-columns: 1fr; /* Uma coluna por padrão */
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.chart-card {
+    background-color: var(--cor-branca);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.chart-card h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Em telas maiores, coloca os gráficos lado a lado */
+@media (min-width: 992px) {
+    .charts-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}

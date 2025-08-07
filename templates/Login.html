@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titulo }} - Moda & Estilo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-image-panel">
+            <!-- Painel da Esquerda com a Imagem de Fundo -->
+        </div>
+
+        <div class="login-form-panel">
+            <div class="form-content">
+                <img src="{{ url_for('static', filename='img/logoModaEstilo.png') }}" alt="Logo Moda & Estilo" class="logo">
+                <h2>Bem-vindo(a) de volta!</h2>
+                <p class="subtitle">Acesse o painel de gestão da sua loja.</p>
+
+                <!-- Área para exibir mensagens de erro -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- CORREÇÃO APLICADA AQUI -->
+                <!-- O 'action' agora aponta para a função correta: 'process_login' -->
+                <form action="{{ url_for('process_login') }}" class="form" method="post">
+                    <div class="input-group">
+                        <label for="username">Utilizador</label>
+                        <input id="username" name='username' type="text" placeholder="Digite o seu utilizador" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Palavra-passe</label>
+                        <input id="password" name='password' type="password" placeholder="Digite a sua palavra-passe" required>
+                    </div>
+                    <button type="submit" class="btn-login">ENTRAR</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* Estilos para a página de impressão de etiquetas */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+
+.labels-grid {
+    display: grid;
+    /* Ajuste o número de colunas e o tamanho conforme o seu papel de etiqueta */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 20px;
+    max-width: 210mm; /* Largura de uma folha A4 */
+    margin: auto;
+    background-color: white;
+}
+
+.label {
+    border: 1px dashed #ccc;
+    padding: 10px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.product-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+}
+
+.barcode-container svg {
+    width: 100%;
+    height: 50px; /* Ajuste a altura do código de barras */
+}
+
+.page-actions {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+}
+
+.btn, .btn-secondary {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #877F72;
+    color: #FFFFFF;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+}
+
+/* Estilos específicos para a impressão */
+@media print {
+    /* Esconde os botões e fundos ao imprimir */
+    body {
+        background-color: white;
+    }
+    .page-actions {
+        display: none;
+    }
+    .labels-grid {
+        padding: 0;
+        gap: 0;
+    }
+    .label {
+        /* Ajuste as dimensões para corresponder ao seu papel de etiqueta */
+        width: 63.5mm;
+        height: 38.1mm;
+        padding: 5px;
+        border: none; /* Remove a borda na impressão final */
+        page-break-inside: avoid; /* Tenta não cortar uma etiqueta ao meio */
+    }
+}

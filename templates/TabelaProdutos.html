@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ titulo_especial or 'Lista de Produtos' }}{% endblock %}
+
+{% block conteudo %}
+    <div class="table-header">
+        <h2>{{ titulo_especial or 'Lista de Produtos' }}</h2>
+        <div class="actions">
+            <form action="{{ url_for('lista_produtos') }}" method="get" class="search-form">
+                <input type="text" name="q" placeholder="Buscar produto..." value="{{ search_query or '' }}">
+                <button type="submit" class="btn-search">Buscar</button>
+            </form>
+            <a href="{{ url_for('cadastrar_produto') }}" class="btn">Cadastrar Produto</a>
+        </div>
+    </div>
+
+    <!-- O formulário agora engloba a tabela para enviar os IDs selecionados -->
+    <form action="{{ url_for('gerar_etiquetas') }}" method="post">
+        <div class="table-actions">
+            <button type="submit" class="btn">Gerar Etiquetas para Selecionados</button>
+        </div>
+        <table class="product-table">
+            <thead>
+                <tr>
+                    <th><input type="checkbox" id="selectAll"></th> <!-- Checkbox para selecionar todos -->
+                    <th>Produto</th>
+                    <th>Stock</th>
+                    <th>Preço</th>
+                    <th>Categoria</th>
+                    <th>Tamanho</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produto in produtos %}
+                <tr>
+                    <td><input type="checkbox" name="product_ids" value="{{ produto.ID }}" class="product-checkbox"></td>
+                    <td>{{ produto.Nome }}</td>
+                    <td class="stock-{{ 'low' if produto.Quantidade <= 5 else 'ok' }}">{{ produto.Quantidade }}</td>
+                    <td>R$ {{ "%.2f"|format(produto.Preco) }}</td>
+                    <td>{{ produto.Categoria }}</td>
+                    <td>{{ produto.Tamanho }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('editar_produto', id=produto.ID) }}">
+                            <img src="{{ url_for('static', filename='img/editar.png') }}" alt="Editar" width="20">
+                        </a>
+                        <form action="{{ url_for('excluir_produto', id=produto.ID) }}" method="post" style="display:inline;">
+                             <button type="submit" onclick="return confirm('Tem certeza que deseja excluir este produto?');" class="btn-icon">
+                                <img src="{{ url_for('static', filename='img/excluir.png') }}" alt="Excluir" width="20">
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" style="text-align: center;">Nenhum produto encontrado.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Script para a funcionalidade "Selecionar Todos"
+document.getElementById('selectAll').addEventListener('change', function(e) {
+    const checkboxes = document.querySelectorAll('.product-checkbox');
+    checkboxes.forEach(checkbox => {
+        checkbox.checked = e.target.checked;
+    });
+});
+</script>
+{% endblock %}
